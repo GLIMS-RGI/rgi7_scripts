@@ -1,53 +1,131 @@
-# Scripts used to generate the Randolph Glacier Inventory version 7
+# Scripts used to generate the Randolph Glacier Inventory version 7.0 (archived)
 
-RGI7 is the next version of the Randolph Glacier Inventory. See https://www.glims.org/rgi_user_guide for a full documentation.
+> **This repository is archived.** It holds the code that built version 7.0 of the
+> Randolph Glacier Inventory (RGI), released in September 2023. It is kept as a record
+> of how the dataset was made and is no longer maintained.
+>
+> - RGI 7.1 is built with a new, simpler workflow that starts from the published 7.0
+>   files: [GLIMS-RGI/rgi71_scripts](https://github.com/GLIMS-RGI/rgi71_scripts).
+> - Please report problems with the dataset in the
+>   [RGI issue tracker](https://github.com/GLIMS-RGI/rgi_issue_tracker).
 
-Unlike previous versions of the RGI, RGI7 is subset of the GLIMS database. This repository contains the scripts that generate RGI7 out of GLIMS. 
+## Data and documentation
 
-RGI7 is now published. Current work focusses on RGI7.1
+- **RGI 7.0 dataset**: RGI 7.0 Consortium, 2023. Randolph Glacier Inventory - A Dataset
+  of Global Glacier Outlines, Version 7.0. Boulder, Colorado USA. NSIDC: National Snow
+  and Ice Data Center. <https://doi.org/10.5067/f6jmovy5navz>
+- **User guide**: <https://rgidata.org/user_guide>
+- **Data used and produced by these scripts** (GLIMS download of May 2023, region
+  files, selection masks, alpha and beta files, raw hypsometry and centerlines):
+  archive on Zenodo, DOI to be added. They are also online at
+  <https://cluster.klima.uni-bremen.de/~fmaussion/rgi7/rgi7_data/> (older links under
+  `~fmaussion/misc/rgi7_data/` point to the same folder).
 
-Contributions and feedback welcome.
+## How RGI 7.0 was made
+
+Unlike earlier versions, RGI 7.0 is a subset of the [GLIMS](https://www.glims.org)
+database. For each region, the notebooks in this repository choose which GLIMS
+submissions to use, then add the RGI attributes. Outline corrections were made in GLIMS
+first, and picked up by the scripts at the next download.
+
+- **June to December 2021**: download of GLIMS per region, conversion to the RGI format,
+  and one selection notebook per region.
+- **December 2021 to July 2022**: community review of the "alpha" files, documented
+  region by region in a wiki (now in [docs/wiki_2023](docs/wiki_2023)) and in the
+  [issues of this repository](https://github.com/GLIMS-RGI/rgi7_scripts/issues?q=is%3Aissue).
+  New inventories were added for several regions (for example High Mountain Asia,
+  Arctic Canada South and the Southern Andes), and many outlines were corrected in GLIMS.
+- **July 2022 to January 2023**: remapping of the many poorly georeferenced outlines in
+  region 19 (Subantarctic and Antarctic Islands).
+- **February to August 2023**: last GLIMS download (May 2023), removal of overlaps
+  between outlines, attributes, hypsometry and centerlines (with OGGM), glacier complex
+  and intersects products.
+- **19 September 2023**: release at NSIDC.
+- **November 2023**: corrected links to RGI 6.0 (see "Known issues" below).
+
+## Workflow
 
 ![RGI Workflow](img/workflow_rgi.png)
 
-## 01. Pre-processing workflow
+The data levels in the last column are folders of the data archive.
 
-The preprocessing workflow downloads the GLIMS database into regional blocks, converts the GLIMS geometries to the RGI format, 
-and prepares the outlines for the regional selection scripts.
+| Step | Code | Output |
+| --- | --- | --- |
+| RGI region files, updated from RGI 6.0 | [preprocessing/01_rgi7_reg_files](workflow/preprocessing/01_rgi7_reg_files.ipynb) | `00_rgi70_regions` |
+| Download of all GLIMS outlines, per region | [preprocessing/02_l0_download_from_glims](workflow/preprocessing/02_l0_download_from_glims.ipynb) | `l0_from_glims` |
+| Conversion of GLIMS polygons to RGI polygons (with interiors) | [preprocessing/03_l1_interiors](workflow/preprocessing/03_l1_interiors.ipynb) | `l1_with_interiors` |
+| Selection of the outlines within each region | [preprocessing/04_l2_select_and_zip](workflow/preprocessing/04_l2_select_and_zip.ipynb) | `l2_sel_reg` |
+| Choice of the GLIMS submissions per region ("alpha") | [RGI01](workflow/RGI01.ipynb) to [RGI19](workflow/RGI19.ipynb) | `l3_rgi7a` |
+| IDs, regions, attributes, links to RGI 6.0, glacier complex and intersects products ("beta0") | [postprocessing/alpha_to_beta](workflow/postprocessing/alpha_to_beta) | `l4_rgi7b0` |
+| Per-glacier DEMs, hypsometry and topographic attributes (OGGM) | [oggm_runs](workflow/oggm_runs), [postprocessing/beta0_to_beta1](workflow/postprocessing/beta0_to_beta1) | `l5_rgi7b1` |
+| Centerlines and terminus positions (OGGM) | [oggm_runs](workflow/oggm_runs), [postprocessing/beta1_to_beta2](workflow/postprocessing/beta1_to_beta2) | `l7_rgi7bf` |
+| Corrected links to RGI 6.0, after the release | [postprocessing/recompute_links_after_release](workflow/postprocessing/recompute_links_after_release) | `rgi7_rgi6_links` |
 
-Notebooks in the [workflow/preprocessing](workflow/preprocessing) folder:
+Each postprocessing step is a template notebook (`*_tpl.ipynb`) run for every region
+with [papermill](https://papermill.readthedocs.io) (`*_papermill.ipynb`). The attributes
+are defined in the `rgi7_*_metadata.json` files. The figures and tables of the user
+guide come from [postprocessing/plots_for_doc](workflow/postprocessing/plots_for_doc).
 
-- Step 1: [Modify the RGI6 regions files for RGI7](workflow/preprocessing/01_rgi7_reg_files.ipynb): small updates to the RGI6 region files
-- Step 2: [GLIMS region files download: Level 0 files](workflow/preprocessing/02_l0_download_from_glims.ipynb): download ALL outlines from the GLIMS servers, per region
-- Step 3: [Convert GLIMS polygons to RGI polygons: Level 1 files](workflow/preprocessing/03_l1_interiors.ipynb): convert the polygons from the GLIMS to the RGI format
-- Step 4: [Select glaciers within region shapes and basic attributes: Level 2 files](workflow/preprocessing/04_l2_select_and_zip.ipynb): a simple overlay to select only the relevant outlines for each region.
+**The notebooks are stored with their outputs**: they show what was run for RGI 7.0,
+with the figures and tables produced at the time (May to November 2023). Exceptions:
 
-## 02. Regional outline selection workflow
+- the templates and papermill drivers are stored without outputs: their executed
+  copies are the per-region notebooks (for example `alpha_to_beta_RGI01.ipynb`);
+- `plots_for_doc/global_overview_maps` and `global_overview_stats` show a re-run of
+  March 2026 (same code, same data);
+- the notebooks in [workflow/legacy](workflow/legacy) are earlier versions that were not
+  used for the final files.
 
-Regional notebooks scripts are in the [workflow](workflow) folder.
+## Can it be re-run?
 
-The RGI7 alpha files are available in https://cluster.klima.uni-bremen.de/~fmaussion/misc/rgi7_data/l3_rgi7a_tar.
+Not as is. The workflow depends on the content of the GLIMS database in May 2023 (kept
+in the data archive), on paths of the computing cluster of the University of Bremen, on
+Python environments of 2023 (mostly Python 3.10), and on the OGGM versions of that time
+(listed in [workflow/oggm_runs](workflow/oggm_runs)). The notebooks document the method;
+they are not a ready-to-use pipeline.
 
-They were reviewed by the community in 2023.
+## Known issues
 
-## 03. Attribute generation workflow
+- The links between RGI 7.0 and RGI 6.0 outlines published with RGI 7.0 are wrong
+  (overlaps smaller than 200 km² instead of 200 m² were discarded, and the links were
+  computed per region instead of globally):
+  [rgi_issue_tracker#41](https://github.com/GLIMS-RGI/rgi_issue_tracker/issues/41).
+  Corrected files, computed in November 2023 with
+  [recompute_links_after_release](workflow/postprocessing/recompute_links_after_release):
+  <https://cluster.klima.uni-bremen.de/~fmaussion/misc/rgi7_data/rgi7_rgi6_links/>.
+- Other problems of the published files (`.ipynb_checkpoints` folders in the zip files,
+  3D geometries, six invalid geometries…) are listed in the
+  [RGI 7.1 milestone](https://github.com/GLIMS-RGI/rgi_issue_tracker/milestone/1) of
+  the issue tracker. They are addressed in RGI 7.1, not here.
 
-The postprocessing workflow cleans the files and adds attributes not available in the GLIMS database. The structure here is always the same for all 
-regions, hence we wrote a template script and used papermill to apply it to all regions.
+## Repository content
 
-Notebooks in the [workflow/postprocessing](workflow/postprocessing) folder:
+- [workflow/preprocessing](workflow/preprocessing): download from GLIMS and conversion
+  to RGI polygons.
+- [workflow/RGI01.ipynb](workflow/RGI01.ipynb) … `RGI19.ipynb`: regional selection of
+  the outlines.
+- [workflow/postprocessing](workflow/postprocessing): attributes, products, plots and
+  the post-release link correction.
+- [workflow/oggm_runs](workflow/oggm_runs): OGGM scripts (slurm jobs) for DEMs,
+  hypsometry and centerlines.
+- [workflow/legacy](workflow/legacy): earlier versions of some regional notebooks.
+- `workflow/utils.py`: shared functions. `workflow/overlaps_helpers.py`: removal of
+  overlaps between outlines and links to RGI 6.0, by Ethan Welty (from
+  [ezwelty/rgi_links](https://github.com/ezwelty/rgi_links)).
+- [docs/wiki_2023](docs/wiki_2023): the former wiki of this repository, with one page
+  per region from the alpha phase. Outdated: the
+  [RGI user guide](https://rgidata.org/user_guide) supersedes it.
 
-- [Alpha to beta](workflow/postprocessing/alpha_to_beta): compute glacier center point, assign subregions, assign RGI attributes names and types with [rgi7_attributes_metadata.json](workflow/postprocessing/rgi7_attributes_metadata.json), assign an RGI ID, assign UTM zone, add links to RGI6 (this includes [a bug](https://github.com/GLIMS-RGI/rgi_issue_tracker/issues/41)), extract the submission id information, compute the interesects, create the merged glacier complex product, and write everything out.
-- [beta0 to beta1](workflow/postprocessing/beta0_to_beta1): add the hypsometry data
-- [beta1 to beta2](workflow/postprocessing/beta1_to_beta2): add the centerline product
-- [recompute_links_after_release](workflow/postprocessing/recompute_links_after_release): fix [the bug](https://github.com/GLIMS-RGI/rgi_issue_tracker/issues/41) mentioned earlier.
+## Contributors
 
-## RGI7.1
-
-The scripts for RGI7.1 are bein added in the v7.1 folder. The 7.1 workflow starts from RGI7.0's official files and makes its way from there.
+The code was written by Fabien Maussion, with contributions from Francesc Roura
+Adserias (regions 05, 11 and 17), Patrick Schmitt (glacier complex and intersects
+products), Ethan Welty (`overlaps_helpers.py`: removal of overlaps, links to RGI 6.0) and Bob McNabb (plots of
+the surge-type attribute). The dataset itself is the work of many more people: see the
+[list of contributors](https://rgidata.org/user_guide/appendix/contributors.html) in
+the user guide.
 
 ## License
 
-Code: BSD3
-
-Data (RGI): CC BY 4.0
+Code: BSD 3-Clause (see [LICENSE.txt](LICENSE.txt)).
+Data (RGI): CC BY 4.0.

@@ -1,0 +1,160 @@
+> **Archived page, superseded by the [RGI user guide](https://rgidata.org/user_guide).**
+> It describes the RGI7 *alpha* files (2021–2023), not the released RGI 7.0: numbers,
+> maps and selections may differ from the final dataset. See [README.md](README.md).
+
+Here is a list of the currently implemented attributes in RGI7:
+
+- **`rgi_id`**:
+    - `long_name`: `rgi_identifier`
+    - `description`: Unique identifier assigned to a single outline by the RGI
+    - `datatype`: `str`
+    - `units`: 
+    - `source`: RGI
+    - `rgi6_name`: `RGI_Id`
+- **`o1region`**:
+    - `long_name`: `first_order_region`
+    - `description`: The code of the first-order region to which the glacier belongs.
+    - `datatype`: `str`
+    - `units`: 
+    - `source`: RGI
+    - `rgi6_name`: `O1Region`
+- **`o2region`**:
+    - `long_name`: `second_order_region`
+    - `description`: The code of the second-order region to which the glacier belongs.
+    - `datatype`: `str`
+    - `units`: 
+    - `source`: RGI
+    - `rgi6_name`: `O2Region`
+- **`glims_id`**:
+    - `long_name`: `glims_identifier`
+    - `description`: Non-unique identifier assigned to glaciers by the Global Land Ice Measurements from Space service at NSIDC
+    - `datatype`: `str`
+    - `units`: 
+    - `source`: GLIMS
+    - `rgi6_name`: `GLIMS_Id`
+- **`anlys_id`**:
+    - `long_name`: `analysis_identifier`
+    - `description`: The unique identifier assigned within GLIMS for a particular outline of a glacier at a particular time.
+    - `datatype`: `int`
+    - `units`: 
+    - `source`: GLIMS
+    - `rgi6_name`: 
+- **`src_date`**:
+    - `long_name`: `source_date`
+    - `description`: The as-of date for the outline (usually the acquisition date of the image), in the format ISO 8601.
+    - `datatype`: `str`
+    - `units`: date
+    - `source`: GLIMS
+    - `rgi6_name`: `BgnDate`
+- **`primeclass`**:
+    - `long_name`: `primary_classification`
+    - `description`: Primary WGMS classification of the glacier.
+    - `datatype`: `int`
+    - `units`: 
+    - `source`: GLIMS
+    - `rgi6_name`: 
+- **`conn_lvl`**:
+    - `long_name`: `connectivity_level`
+    - `description`: Level of connection to the Greenland Icesheet (0: no connection; 1: weak connection, 2: not in RGI).
+    - `datatype`: `int`
+    - `units`: 
+    - `source`: GLIMS
+    - `rgi6_name`: `Connect`
+- **`glac_name`**:
+    - `long_name`: `glacier_name`
+    - `description`: Glacier name (when available).
+    - `datatype`: `str`
+    - `units`: 
+    - `source`: GLIMS
+    - `rgi6_name`: `Name`
+- **`cenlon`**:
+    - `long_name`: `center_longitude`
+    - `description`: Longitude of the representative point of the glacier, guaranteed to be located within the glacier outlines and approximatively central (not the centroid).
+    - `datatype`: `float`
+    - `units`: degrees
+    - `source`: Automated
+    - `rgi6_name`: `CenLon`
+- **`cenlat`**:
+    - `long_name`: `center_latitude`
+    - `description`: Latitude of the representative point of the glacier, guaranteed to be located within the glacier outlines and approximatively central (not the centroid).
+    - `datatype`: `float`
+    - `units`: degrees
+    - `source`: Automated
+    - `rgi6_name`: `CenLat`
+- **`termlon`**:
+    - `long_name`: `terminus_longitude`
+    - `description`: Longitude of the lowest elevation point on the glacier outline.
+    - `datatype`: `float`
+    - `units`: degrees
+    - `source`: Automated
+    - `rgi6_name`: 
+- **`termlat`**:
+    - `long_name`: `terminus_latitude`
+    - `description`: Latitude of the lowest elevation point on the glacier outline.
+    - `datatype`: `float`
+    - `units`: degrees
+    - `source`: Automated
+    - `rgi6_name`: 
+- **`area_km2`**:
+    - `long_name`: `area_km2`
+    - `description`: Area of the glacier.
+    - `datatype`: `float`
+    - `units`: km2
+    - `source`: Automated
+    - `rgi6_name`: `Area`
+- **`zmin_m`**:
+    - `long_name`: `minimum_elevation_m`
+    - `description`: Minimum elevation (m above sea level) of the glacier.
+    - `datatype`: `float`
+    - `units`: m
+    - `source`: Automated
+    - `rgi6_name`: `Zmin`
+- **`zmax_m`**:
+    - `long_name`: `maximum_elevation_m`
+    - `description`: Maximum elevation (m above sea level) of the glacier.
+    - `datatype`: `float`
+    - `units`: m
+    - `source`: Automated
+    - `rgi6_name`: `Zmax`
+- **`zmed_m`**:
+    - `long_name`: `median_elevation_m`
+    - `description`: Median elevation (m above sea level) of the glacier.
+    - `datatype`: `float`
+    - `units`: m
+    - `source`: Automated
+    - `rgi6_name`: `Zmed`
+- **`zmean_m`**:
+    - `long_name`: `mean_elevation_m`
+    - `description`: Mean elevation (m above sea level) of the glacier.
+    - `datatype`: `float`
+    - `units`: m
+    - `source`: Automated
+    - `rgi6_name`: 
+- **`slope_deg`**:
+    - `long_name`: `slope_degrees`
+    - `description`: Mean slope of the glacier surface.
+    - `datatype`: `float`
+    - `units`: degrees
+    - `source`: Automated
+    - `rgi6_name`: `Slope`
+- **`aspect_deg`**:
+    - `long_name`: `aspect_degrees`
+    - `description`: The aspect (orientation) of the glacier surface presented as an azimuth relative to 0° at due north.
+    - `datatype`: `float`
+    - `units`: degrees
+    - `source`: Automated
+    - `rgi6_name`: `Aspect`
+- **`lmax_m`**:
+    - `long_name`: `max_length_m`
+    - `description`: Length (m) of the longest surface centerline of the glacier.
+    - `datatype`: `float`
+    - `units`: m
+    - `source`: Automated
+    - `rgi6_name`: `Lmax`
+- **`geometry`**:
+    - `long_name`: `geometry`
+    - `description`: Glacier geometry (Polygon)
+    - `datatype`: 
+    - `units`: deg
+    - `source`: GLIMS
+    - `rgi6_name`: `geometry`
