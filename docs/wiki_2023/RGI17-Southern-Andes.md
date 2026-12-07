@@ -1,3 +1,7 @@
+> **Archived page, superseded by the [RGI user guide](https://rgidata.org/user_guide).**
+> It describes the RGI7 *alpha* files (2021–2023), not the released RGI 7.0: numbers,
+> maps and selections may differ from the final dataset. See [README.md](README.md).
+
 ## Outlines
 
 Entirely new inventory based on the Argentina and Chile inventory, merged at the border and slightly corrected by Philipp and Frank.

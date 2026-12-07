@@ -1,3 +1,7 @@
+> **Archived page, superseded by the [RGI user guide](https://rgidata.org/user_guide).**
+> It describes the RGI7 *alpha* files (2021–2023), not the released RGI 7.0: numbers,
+> maps and selections may differ from the final dataset. See [README.md](README.md).
+
 You will find a detailed description of each region and links to the files / script on the table of contents on the right of this page.
 
 **Important!** These data and numbers are **prefinal**. We will only accept corrections of obvious, crude problems in the inventories. 

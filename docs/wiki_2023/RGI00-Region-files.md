@@ -1,3 +1,7 @@
+> **Archived page, superseded by the [RGI user guide](https://rgidata.org/user_guide).**
+> It describes the RGI7 *alpha* files (2021–2023), not the released RGI 7.0: numbers,
+> maps and selections may differ from the final dataset. See [README.md](README.md).
+
 ## Summary of changes
 
 - The southern boundary of RGI region 12 (Caucasus and Middle East) has been shifted south by 2° (from 32°N to 30°N) to encompass a cluster of glaciers which were previously unassigned.

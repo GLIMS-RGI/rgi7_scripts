@@ -113,7 +113,8 @@ they are not a ready-to-use pipeline.
   overlaps between outlines and links to RGI 6.0, by Ethan Welty (from
   [ezwelty/rgi_links](https://github.com/ezwelty/rgi_links)).
 - [docs/wiki_2023](docs/wiki_2023): the former wiki of this repository, with one page
-  per region from the alpha phase.
+  per region from the alpha phase. Outdated: the
+  [RGI user guide](https://rgidata.org/user_guide) supersedes it.
 
 ## Contributors
 
