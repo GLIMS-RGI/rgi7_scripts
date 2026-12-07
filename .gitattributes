@@ -11,3 +11,4 @@ workflow/postprocessing/*.ipynb -filter
 workflow/postprocessing/*/*_RGI*.ipynb -filter
 workflow/postprocessing/plots_for_doc/global_overview_*.ipynb -filter
 workflow/postprocessing/recompute_links_after_release/recompute_links_global.ipynb -filter
+workflow/oggm_runs/*/check.ipynb -filter
