@@ -1,3 +1,13 @@
 *.ipynb filter=nbstripout
 *.zpln filter=nbstripout
 *.ipynb diff=ipynb
+
+# Archive (December 2026): the notebooks that ran the RGI 7.0 build are kept
+# with their outputs, as a record of the build. Templates (*_tpl) and papermill
+# drivers stay stripped: their executed copies are the per-region notebooks.
+workflow/RGI*.ipynb -filter
+workflow/preprocessing/*.ipynb -filter
+workflow/postprocessing/*.ipynb -filter
+workflow/postprocessing/*/*_RGI*.ipynb -filter
+workflow/postprocessing/plots_for_doc/global_overview_*.ipynb -filter
+workflow/postprocessing/recompute_links_after_release/recompute_links_global.ipynb -filter
